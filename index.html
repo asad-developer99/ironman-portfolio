@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stark Industries — Mark LXXXV</title>
+  <meta name="description" content="Arc reactor online. J.A.R.V.I.S. standing by. Scroll to engage the Mark LXXXV." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Lenis smooth scroll CDN -->
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+ 
+<!-- ============ CSS ============ -->
+<style>
+ /* =========================================
+   SIDE BADGE
+========================================= */
+
+.corner-tag {
+  position: fixed;
+  top: 32%;
+  right: 24px;
+
+  width: 56px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  background: #ffffff;
+  border-radius: 12px 0 0 12px;
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+
+  overflow: hidden;
+  z-index: 999;
+
+  /* FULLY HIDDEN STATE */
+  transform: translateX(48px);
+
+  transition:
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease;
+}
+
+
+/* =========================================
+   VISIBLE
+========================================= */
+
+.corner-tag.is-visible {
+  transform: translateX(0);
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.corner-tag:hover {
+  transform: translateX(-4px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+
+/* =========================================
+   SCROLLING = HIDE
+========================================= */
+
+.corner-tag.is-scrolling {
+  transform: translateX(48px);
+}
+
+
+/* =========================================
+   HOVER WHILE SCROLLING
+========================================= */
+
+.corner-tag.is-scrolling:hover {
+  transform: translateX(-4px);
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.corner-tag__logo {
+  height: 56px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #123a63;
+
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 22px;
+
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.corner-tag__logo:hover {
+  background: #123a63;
+  color: #ffffff;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.corner-tag__divider {
+  height: 1px;
+  margin: 0 12px;
+  background: rgba(18, 58, 99, 0.15);
+}
+
+
+/* =========================================
+   LABEL
+========================================= */
+
+.corner-tag__label {
+  flex: 1;
+  min-height: 230px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #123a63;
+
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.corner-tag__label:hover {
+  background: #123a63;
+  color: #ffffff;
+}
+
+
+/* IMPORTANT:
+   Keep this exactly vertical in BOTH states.
+*/
+
+.corner-tag__label span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+
+  .corner-tag {
+    right: 12px;
+    width: 44px;
+
+    /* 37px visible area hidden */
+    transform: translateX(37px);
+  }
+
+  .corner-tag.is-visible {
+    transform: translateX(0);
+  }
+
+  .corner-tag.is-scrolling {
+    transform: translateX(37px);
+  }
+
+  .corner-tag:hover,
+  .corner-tag.is-scrolling:hover {
+    transform: translateX(-3px);
+  }
+
+  .corner-tag__logo {
+    height: 44px;
+    font-size: 18px;
+  }
+
+  .corner-tag__label {
+    min-height: 190px;
+  }
+
+  .corner-tag__label span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+  }
+}
+</style>
+ 
+<!-- ============ HTML ============ -->
+<div class="corner-tag" id="cornerTag">
+  <a class="corner-tag__logo" href="https://asad-mujtaba.is-a.dev" aria-label="Back to top">A.</a>
+  <div class="corner-tag__divider"></div>
+  <a class="corner-tag__label" href="https://github.com/asad-developer99/" data-scroll>
+    <span>made by asad developer</span>
+  </a>
+</div>
+ 
+<body class="grain">
+
+  <!-- NAVBAR -->
+  <header id="navbar">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="accent-dot" aria-hidden="true"></span>
+        Stark / Industries
+      </a>
+      <nav class="nav-links">
+        <a href="#systems" class="nav-link">Systems</a>
+        <a href="#footer" class="nav-link">Archive</a>
+      </nav>
+      <a href="#systems" class="nav-cta">
+        Engage
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="cta-arrow"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section id="hero-section" class="scroll-animation">
+      <div class="sticky-viewport" style="transform:translateZ(0);will-change:transform">
+        <canvas id="hero-canvas" style="transform:translateZ(0);will-change:contents"></canvas>
+
+        <div class="vignette" style="background:radial-gradient(120% 80% at 50% 10%, transparent 30%, rgba(10,10,11,0.45) 70%, rgba(10,10,11,0.85) 100%)"></div>
+
+        <!-- HUD corners -->
+        <div class="hud-corner hud-tl"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M 2 26 L 2 2 L 26 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></div>
+        <div class="hud-corner hud-tr"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M 6 2 L 26 2 L 26 26" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></div>
+        <div class="hud-corner hud-bl"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M 2 6 L 2 26 L 26 26" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></div>
+        <div class="hud-corner hud-br"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M 6 26 L 26 26 L 26 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></div>
+
+        <!-- Hero bottom text (fades out early) -->
+        <div id="hero-text" class="hero-bottom">
+          <span class="eyebrow-badge"><span class="badge-dot"></span>MARK LXXXV // STARK INDUSTRIES // ONLINE</span>
+          <h1 class="hero-h1">I am<br><span class="text-accent">Iron Man.</span></h1>
+          <p class="hero-sub">Mark LXXXV nanotech suit. Arc reactor calibrated. Scroll to run a full system diagnostic — J.A.R.V.I.S. is holding on the line.</p>
+        </div>
+
+        <!-- Big left text (fades in) -->
+        <div id="hero-big-left" class="hero-big-left">
+          <span class="protocol-label"><span class="badge-dot"></span>Protocol &mdash; Mk LXXXV</span>
+          <h2 class="hero-big-h2">Build<br>with <span class="text-accent">Devini</span></h2>
+          <p class="hero-big-sub">Interfaces &amp; products, engineered like the Mark LXXXV.</p>
+        </div>
+
+        <!-- Top left telemetry -->
+        <div class="top-left-tag">
+          <div class="accent-line"></div>
+          <span class="mono-tag">Telemetry Link &mdash; Live</span>
+        </div>
+
+        <!-- Top right arc reactor -->
+        <div class="top-right-tag">
+          <span class="mono-tag">Arc Reactor</span>
+          <span id="power-readout" class="mono-tag text-accent">87.3%</span>
+          <span class="badge-dot" aria-hidden="true"></span>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-bar-wrap">
+          <div class="progress-track">
+            <div id="hero-progress" class="progress-fill"></div>
+          </div>
+          <div class="progress-labels">
+            <span>SEQ 001 / 169</span>
+            <span>J.A.R.V.I.S. // DIAGNOSTIC</span>
+            <span>Scroll &darr;</span>
+          </div>
+        </div>
+
+        <!-- Dialogue cards desktop -->
+        <div id="hero-d1" class="dialogue-card dc-right dc-top" aria-hidden="true">
+          <figure class="card-surface">
+            <blockquote class="card-quote">&ldquo;Sometimes you gotta run before you can walk.&rdquo;</blockquote>
+            <figcaption class="card-caption">
+              <span class="card-speaker">Tony Stark</span>
+              <span class="card-film">IRON MAN — 2008</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div id="hero-d2" class="dialogue-card dc-right dc-mid" aria-hidden="true">
+          <figure class="card-surface">
+            <blockquote class="card-quote">&ldquo;Genius. Billionaire. Playboy. Philanthropist.&rdquo;</blockquote>
+            <figcaption class="card-caption">
+              <span class="card-speaker">Tony Stark</span>
+              <span class="card-film">THE AVENGERS — 2012</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div id="hero-d3" class="dialogue-card dc-right dc-bot" aria-hidden="true">
+          <figure class="card-surface">
+            <blockquote class="card-quote">&ldquo;Part of the journey is the end.&rdquo;</blockquote>
+            <figcaption class="card-caption">
+              <span class="card-speaker">Tony Stark</span>
+              <span class="card-film">AVENGERS: ENDGAME — 2019</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Dialogue cards mobile -->
+        <div class="mobile-cards">
+          <figure id="hero-m1" class="card-surface card-mobile">
+            <blockquote class="card-quote-sm">&ldquo;Sometimes you gotta run before you can walk.&rdquo;</blockquote>
+            <figcaption class="card-caption"><span class="card-speaker-sm">Tony Stark</span><span class="card-film-sm">IRON MAN — 2008</span></figcaption>
+          </figure>
+          <figure id="hero-m2" class="card-surface card-mobile">
+            <blockquote class="card-quote-sm">&ldquo;Genius. Billionaire. Playboy. Philanthropist.&rdquo;</blockquote>
+            <figcaption class="card-caption"><span class="card-speaker-sm">Tony Stark</span><span class="card-film-sm">THE AVENGERS — 2012</span></figcaption>
+          </figure>
+          <figure id="hero-m3" class="card-surface card-mobile">
+            <blockquote class="card-quote-sm">&ldquo;Part of the journey is the end.&rdquo;</blockquote>
+            <figcaption class="card-caption"><span class="card-speaker-sm">Tony Stark</span><span class="card-film-sm">AVENGERS: ENDGAME — 2019</span></figcaption>
+          </figure>
+        </div>
+
+        <!-- Loading overlay -->
+        <div id="hero-loader" class="loader-overlay">
+          <span class="eyebrow-badge"><span class="badge-dot"></span>SUIT UP PROTOCOL // BOOTING</span>
+          <div class="loader-track"><div id="hero-loader-fill" class="loader-fill" style="width:0%"></div></div>
+          <p id="hero-loader-text" class="loader-text">Loading Mark LXXXV &nbsp;&middot;&nbsp; 0%</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CINEMATIC REVEAL SECTION -->
+    <section id="cine-section" class="scroll-animation cine-border">
+      <div class="sticky-viewport" style="transform:translateZ(0);will-change:transform">
+        <canvas id="cine-canvas" style="transform:translateZ(0);will-change:contents"></canvas>
+
+        <div class="vignette" style="background:radial-gradient(120% 80% at 50% 90%, transparent 30%, rgba(10,10,11,0.45) 70%, rgba(10,10,11,0.85) 100%)"></div>
+
+        <!-- HUD corners -->
+        <div class="hud-corner hud-tl"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M 2 26 L 2 2 L 26 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></div>
+        <div class="hud-corner hud-tr"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M 6 2 L 26 2 L 26 26" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></div>
+        <div class="hud-corner hud-bl"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M 2 6 L 2 26 L 26 26" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></div>
+        <div class="hud-corner hud-br"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M 6 26 L 26 26 L 26 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></div>
+
+        <!-- Heading duo (cross-fade) -->
+        <div class="cine-heading-wrap">
+          <span class="eyebrow-badge"><span class="badge-dot"></span>TITAN II // FINAL FRAME</span>
+          <div class="cine-h2-rel">
+            <h2 id="cine-inevitable" class="cine-h2">I am<br><span class="text-accent">Inevitable.</span></h2>
+            <h2 id="cine-ironman" class="cine-h2 cine-h2-abs" style="opacity:0">And I am<br><span class="text-accent">Iron Man.</span></h2>
+          </div>
+          <p class="cine-sub">Endgame &mdash; the snap heard across the universe. J.A.R.V.I.S. held the last frame so we could rebuild from it.</p>
+        </div>
+
+        <!-- Top left -->
+        <div class="top-left-tag">
+          <div class="accent-line"></div>
+          <span class="mono-tag">Flight Log &mdash; Archived</span>
+        </div>
+
+        <!-- Top right seq -->
+        <div class="top-right-tag">
+          <span id="cine-seq" class="mono-tag text-accent">SEQ 001 / 169</span>
+          <span class="badge-dot" aria-hidden="true"></span>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-bar-wrap">
+          <div class="progress-track">
+            <div id="cine-progress" class="progress-fill"></div>
+          </div>
+          <div class="progress-labels">
+            <span>MARK III // ARCHIVE</span>
+            <span>J.A.R.V.I.S. // PLAYBACK</span>
+            <span>Scroll &darr;</span>
+          </div>
+        </div>
+
+        <!-- Beat cards desktop (left side) -->
+        <div id="cine-b1" class="dialogue-card dc-left dc-top" aria-hidden="true">
+          <figure class="card-surface">
+            <span class="beat-label">01 — Ignition</span>
+            <blockquote class="card-quote">&ldquo;Yeah, I can fly.&rdquo;</blockquote>
+            <figcaption class="card-caption">
+              <span class="card-speaker">Tony Stark</span>
+              <span class="card-film">IRON MAN — 2008</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div id="cine-b2" class="dialogue-card dc-left dc-mid" aria-hidden="true">
+          <figure class="card-surface">
+            <span class="beat-label">02 — Sync</span>
+            <blockquote class="card-quote">&ldquo;The suit and I are one.&rdquo;</blockquote>
+            <figcaption class="card-caption">
+              <span class="card-speaker">Tony Stark</span>
+              <span class="card-film">IRON MAN 3 — 2013</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div id="cine-b3" class="dialogue-card dc-left dc-bot" aria-hidden="true">
+          <figure class="card-surface">
+            <span class="beat-label">03 — Aftermath</span>
+            <blockquote class="card-quote">&ldquo;It's not about how much we lost. It's about how much we have left.&rdquo;</blockquote>
+            <figcaption class="card-caption">
+              <span class="card-speaker">Tony Stark</span>
+              <span class="card-film">AVENGERS: ENDGAME — 2019</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Beat cards mobile -->
+        <div class="mobile-cards">
+          <figure id="cine-m1" class="card-surface card-mobile">
+            <span class="beat-label-sm">01 — Ignition</span>
+            <blockquote class="card-quote-sm">&ldquo;Yeah, I can fly.&rdquo;</blockquote>
+            <figcaption class="card-caption"><span class="card-speaker-sm">Tony Stark</span><span class="card-film-sm">IRON MAN — 2008</span></figcaption>
+          </figure>
+          <figure id="cine-m2" class="card-surface card-mobile">
+            <span class="beat-label-sm">02 — Sync</span>
+            <blockquote class="card-quote-sm">&ldquo;The suit and I are one.&rdquo;</blockquote>
+            <figcaption class="card-caption"><span class="card-speaker-sm">Tony Stark</span><span class="card-film-sm">IRON MAN 3 — 2013</span></figcaption>
+          </figure>
+          <figure id="cine-m3" class="card-surface card-mobile">
+            <span class="beat-label-sm">03 — Aftermath</span>
+            <blockquote class="card-quote-sm">&ldquo;It's not about how much we lost. It's about how much we have left.&rdquo;</blockquote>
+            <figcaption class="card-caption"><span class="card-speaker-sm">Tony Stark</span><span class="card-film-sm">AVENGERS: ENDGAME — 2019</span></figcaption>
+          </figure>
+        </div>
+
+        <!-- Outro CTA -->
+        <div id="cine-outro" class="cine-outro" style="opacity:0">
+          <span class="mono-tag text-accent">Next &mdash; engage</span>
+          <a href="#systems" class="ghost-btn">Open diagnostics <span aria-hidden>&darr;</span></a>
+        </div>
+
+        <!-- Loading overlay -->
+        <div id="cine-loader" class="loader-overlay">
+          <span class="eyebrow-badge"><span class="badge-dot"></span>FLIGHT LOG // RESTORING</span>
+          <div class="loader-track"><div id="cine-loader-fill" class="loader-fill" style="width:0%"></div></div>
+          <p id="cine-loader-text" class="loader-text">Rendering Mark III &nbsp;&middot;&nbsp; 0%</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEMS NOMINAL SECTION -->
+    <section id="systems" class="systems-section cine-border">
+      <div class="systems-inner">
+
+        <div class="systems-left animate-section">
+          <div class="animate-item"><span class="eyebrow-badge"><span class="badge-dot"></span>J.A.R.V.I.S. // SYSTEMS NOMINAL</span></div>
+          <div class="animate-item">
+            <h2 class="systems-h2">&ldquo;And I&hellip; am&hellip; <span class="text-accent">Iron Man.&rdquo;</span></h2>
+          </div>
+          <div class="animate-item">
+            <p class="systems-body">A snap heard around the universe. The Mark LXXXV was engineered in six hours and retired in seconds &mdash; its final moment, the reason any of us are still here. Every readout below is what J.A.R.V.I.S. logged in the last frame before the blast.</p>
+          </div>
+          <div class="animate-item">
+            <a href="#footer" class="ghost-btn ghost-btn-lg">
+              Open Suit Archive
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="systems-right animate-section">
+          <div class="telemetry-row animate-item">
+            <div class="telemetry-meta">
+              <span class="telemetry-label">Suit Integrity</span>
+              <span class="telemetry-note">Nanoparticle lattice</span>
+            </div>
+            <span class="telemetry-value">99.2%</span>
+          </div>
+          <div class="telemetry-row animate-item">
+            <div class="telemetry-meta">
+              <span class="telemetry-label">Arc Output</span>
+              <span class="telemetry-note">Cold-fused, Vibranium core</span>
+            </div>
+            <span class="telemetry-value">3.4 GJ/s</span>
+          </div>
+          <div class="telemetry-row animate-item">
+            <div class="telemetry-meta">
+              <span class="telemetry-label">Flight Ceiling</span>
+              <span class="telemetry-note">Stratospheric assist</span>
+            </div>
+            <span class="telemetry-value">72.8 km</span>
+          </div>
+          <div class="telemetry-row animate-item">
+            <div class="telemetry-meta">
+              <span class="telemetry-label">Response Time</span>
+              <span class="telemetry-note">Neural link, J.A.R.V.I.S.</span>
+            </div>
+            <span class="telemetry-value">0.018 s</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer" class="footer cine-border">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="accent-dot-lg" aria-hidden="true"></span>
+            Stark / Industries
+          </div>
+          <p class="footer-copy">&copy; Stark Industries &mdash; 10880 Malibu Point, 90265. Registered trademark of the Office of Howard &amp; Anthony E. Stark.</p>
+        </div>
+        <nav class="footer-nav">
+          <a href="#" class="footer-link"><span class="footer-link-name">Mark I <svg class="footer-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span><span class="footer-link-note">Cave, Afghanistan</span></a>
+          <a href="#" class="footer-link"><span class="footer-link-name">Mark III <svg class="footer-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span><span class="footer-link-note">Monaco Circuit</span></a>
+          <a href="#" class="footer-link"><span class="footer-link-name">Mark VII <svg class="footer-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span><span class="footer-link-note">Stark Tower</span></a>
+          <a href="#" class="footer-link"><span class="footer-link-name">Mark XLIV <svg class="footer-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span><span class="footer-link-note">Hulkbuster</span></a>
+          <a href="#" class="footer-link"><span class="footer-link-name">Mark L <svg class="footer-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span><span class="footer-link-note">Titan</span></a>
+          <a href="#" class="footer-link"><span class="footer-link-name">Mark LXXXV <svg class="footer-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span><span class="footer-link-note">Endgame</span></a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>Build 2026.04.21 &nbsp;&middot;&nbsp; Mark LXXXV &nbsp;&middot;&nbsp; J.A.R.V.I.S. Online</span>
+        <span>Proof of concept &mdash; fan art, no commercial use</span>
+      </div>
+    </div>
+  </footer>
+
+   
+<!-- ============ JS ============ -->
+<script>document.addEventListener('DOMContentLoaded', function () {
+  const tag = document.getElementById('cornerTag');
+
+  if (!tag) return;
+
+  const prefersReducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  let scrollTimer;
+
+  // ==============================
+  // PAGE LOAD → SHOW BADGE
+  // ==============================
+
+  if (prefersReducedMotion) {
+    tag.classList.add('is-visible');
+  } else {
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        tag.classList.add('is-visible');
+      }, 250);
+    });
+  }
+
+
+  // ==============================
+  // SCROLL → HIDE BADGE
+  // ==============================
+
+  window.addEventListener('scroll', () => {
+
+    tag.classList.add('is-scrolling');
+
+    clearTimeout(scrollTimer);
+
+    scrollTimer = setTimeout(() => {
+      tag.classList.remove('is-scrolling');
+    }, 700);
+
+  }, { passive: true });
+
+
+  // ==============================
+  // LABEL CLICK
+  // ==============================
+
+  const label = tag.querySelector(
+    '.corner-tag__label[data-scroll]'
+  );
+
+  if (label) {
+
+    label.addEventListener('click', function (e) {
+
+      const target = document.querySelector(
+        label.getAttribute('href')
+      );
+
+      if (target) {
+
+        e.preventDefault();
+
+        target.scrollIntoView({
+          behavior: 'smooth'
+        });
+
+      }
+
+    });
+
+  }
+
+});
+</script>
+  <script src="main.js"></script>
+</body>
+</html>
